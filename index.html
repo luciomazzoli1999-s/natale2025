@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cena di Natale EMICON</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: #fdf6e3;
+            color: #5d4037;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .banner {
+    aspect-ratio: 10 / 3;
+    background-image: url('banner-natale1.jpeg');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #fdf6e3;
+    margin-bottom: 40px;
+}
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px 50px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 0 20px;
+        }
+
+        .title {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #5d4037;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            font-size: 1.4em;
+            color: #8d6e63;
+            font-style: italic;
+        }
+
+        .info-section {
+            margin-bottom: 40px;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .info-item {
+            font-size: 1.2em;
+            margin: 15px 0;
+            color: #5d4037;
+        }
+
+        .divider {
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #8d6e63, transparent);
+            margin: 30px auto;
+        }
+
+        .menu-section {
+            display: flex;
+            gap: 30px;
+            justify-content: space-between;
+            align-items: stretch;
+            margin-bottom: 40px;
+            padding: 0 20px;
+        }
+
+        .menu-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-title {
+            color: #5d4037;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .price {
+            color: #8d6e63;
+            font-weight: bold;
+            font-size: 1.4em;
+            text-align: center;
+            margin: 20px 0;
+            font-style: italic;
+            flex-shrink: 0;
+        }
+
+        .menu-items {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-item {
+            margin: 12px 0;
+            padding: 8px 0;
+            font-size: 1.1em;
+            color: #5d4037;
+        }
+
+        .menu-subitem {
+            margin-left: 20px;
+            font-size: 0.95em;
+            color: #6d4c41;
+            font-style: italic;
+            margin: 8px 0;
+        }
+
+        .section-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin: 20px 0 8px 0;
+            color: #5d4037;
+            border-top: 1px solid #8d6e63;
+            padding-top: 15px;
+        }
+
+        .course-sections {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .course-section {
+            margin-bottom: 0;
+        }
+
+        .dessert-included-container {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dessert-section {
+            margin: 20px 0 8px 0;
+        }
+
+        .dessert-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #5d4037;
+            border-top: 1px solid #8d6e63;
+            padding-top: 15px;
+            margin-bottom: 8px;
+        }
+
+        .dessert-item {
+            margin: 8px 0;
+            padding: 8px 0;
+            font-size: 1.1em;
+            color: #5d4037;
+        }
+
+        .included-item {
+            border-bottom: none;
+            background: rgba(141, 110, 99, 0.1);
+            padding: 12px;
+            border-radius: 5px;
+            font-style: italic;
+            margin-top: 15px;
+        }
+
+        .notes {
+            margin: 40px 0;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .note-item {
+            font-size: 1.2em;
+            margin: 15px 0;
+            color: #5d4037;
+            font-style: italic;
+        }
+
+        .confirmation {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #5d4037;
+            margin-top: 50px;
+            padding: 25px;
+            background: rgba(141, 110, 99, 0.1);
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #8d6e63;
+        }
+
+        /* DISCLAIMER */
+        .disclaimer {
+            font-size: 0.9em;
+            color: #8d6e63;
+            text-align: center;
+            margin-top: 60px;
+            padding: 20px;
+            font-style: italic;
+            border-top: 1px solid #8d6e63;
+            background: rgba(141, 110, 99, 0.05);
+            border-radius: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .banner {
+                height: 300px;
+            }
+            
+            .title {
+                font-size: 2.2em;
+            }
+            
+            .menu-section {
+               flex-direction: column;
+                gap: 40px;
+            }
+            
+            .menu-column {
+                min-height: auto;
+            }
+            
+            .info-item {
+                font-size: 1.1em;
+            }
+            
+            .disclaimer {
+                font-size: 0.85em;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- BANNER CON LA NUOVA FOTO -->
+    <div class="banner"></div>
+
+    <div class="container">
+       <div class="header">
+            <h1 class="title">CENA DI NATALE EMICON</h1>
+            <div class="info-item">Venerdì 19 Dicembre – Ore 20:30</div>
+        </div>
+
+        <div class="info-section">
+            <div class="info-item">Ristorante Al Binario 27</div>
+            <div class="info-item">Piazzale Franco Modigliani, 100 – 47522 Cesena (FC)</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="menu-section">
+            <!-- MENU PESCE -->
+            <div class="menu-column">
+                <h2 class="menu-title">MENÙ DI PESCE – €40,00</h2>
+                <div class="menu-items">
+                    <div class="course-sections">
+                        <!-- Antipasti -->
+                        <div class="course-section">
+                            <div class="section-title">Antipasti:</div>
+                            <div class="menu-item">4 antipasti freddi</div>
+                            <div class="menu-item">3 antipasti caldi</div>
+                        </div>
+                        
+                        <!-- Primi -->
+                        <div class="course-section">
+                            <div class="section-title">Primi:</div>
+                            <div class="menu-subitem">Tagliolini allo scoglio</div>
+                            <div class="menu-subitem">Risotto alla marinara</div>
+                        </div>
+                        
+                        <!-- Secondi -->
+                        <div class="course-section">
+                            <div class="section-title">Secondi:</div>
+                            <div class="menu-item">Grigliata mista di pesce e assaggio di fritto misto</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dessert e Inclusi -->
+                    <div class="dessert-included-container">
+                        <div class="dessert-section">
+                            <div class="dessert-title">Dolci:</div>
+                            <div class="dessert-item">Sorbetto al limone</div>
+                        </div>
+                        <div class="included-item">Inclusi acqua, vino in bottiglia della casa, caffè e digestivi</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MENU CARNE -->
+            <div class="menu-column">
+                <h2 class="menu-title">MENÙ DI CARNE – €28,00</h2>
+                <div class="menu-items">
+                    <div class="course-sections">
+                        <!-- Antipasti -->
+                        <div class="course-section">
+                            <div class="section-title">Antipasti:</div>
+                            <div class="menu-item">
+                                <div class="menu-subitem">Antipasto del Binario</div>
+                                <div class="menu-subitem">Salumi e piadina romagnola, crostini misti</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Primi -->
+                        <div class="course-section">
+                            <div class="section-title">Primi:</div>
+                            <div class="menu-subitem">Tagliatelle al ragù</div>
+                            <div class="menu-subitem">Ravioli ai funghi</div>
+                        </div>
+                        
+                        <!-- Secondi -->
+                       <div class="course-section">
+                            <div class="section-title">Secondi:</div>
+                            <div class="menu-item">Grigliata mista di carne e assaggio di tagliata di manzo con rucola e Grana</div>
+                           <div class="menu-item">Patate al forno e verdure grigliate</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Dessert e Inclusi -->
+                    <div class="dessert-included-container">
+                        <div class="dessert-section">
+                            <div class="dessert-title">Dolci:</div>
+                            <div class="dessert-item">Dolce della casa</div>
+                        </div>
+                        <div class="included-item">Inclusi vino in bottiglia della casa, caffè e digestivi</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="notes">
+            <div class="note-item">Confermare la prenotazione</div>
+            <div class="note-item">segnandosi nel foglio di fianco</div>
+        </div>
+
+        <!-- DISCLAIMER -->
+        <div class="disclaimer">
+            Il menu potrebbe subire variazioni a discrezione del locale, l'organizzazione non si assume alcuna responsabilità
+        </div>
+    </div>
+</body>
+</html>
